@@ -9,13 +9,14 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "alembic>=1.20.1",
+    "docling>=2.159.0",
     "fastapi[standard]>=0.167.0",
-    "pdfplumber>=0.11.11",
     "pgvector>=0.5.1",
+    "torch==2.14.0",
+    "torchvision==0.29.0",
     "psycopg-pool>=3.3.4",
     "psycopg[binary]>=3.3.10",
     "pydantic-settings>=2.16.4",
-    "pypdf>=7.3.1",
 ]
 
 [project.scripts]
@@ -32,3 +33,12 @@ dev = [
     "pytest-asyncio>=1.5.0",
     "ruff>=0.17.7",
 ]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
