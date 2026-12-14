@@ -1,0 +1,34 @@
+[project]
+name = "enterprise-compliance-assistant"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Jaideep Kumar Singh", email = "jaideepksingh.dev@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.20.1",
+    "fastapi[standard]>=0.167.0",
+    "pdfplumber>=0.11.11",
+    "pgvector>=0.5.1",
+    "psycopg-pool>=3.3.4",
+    "psycopg[binary]>=3.3.10",
+    "pydantic-settings>=2.16.4",
+    "pypdf>=7.3.1",
+]
+
+[project.scripts]
+enterprise-compliance-assistant = "enterprise_compliance_assistant:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.7",
+]

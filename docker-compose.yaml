@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: paradedb/paradedb:0.27.1-pg17
+    container_name: apexpay_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DATABASE_USER:-apexpay}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-apexpay_dev_pass}
+      POSTGRES_DB: ${DATABASE_NAME:-apexpay_rag}
+    ports:
+      - "${DATABASE_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./src/enterprise_compliance_assistant/db/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DATABASE_USER:-apexpay} -d ${DATABASE_NAME:-apexpay_rag}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
