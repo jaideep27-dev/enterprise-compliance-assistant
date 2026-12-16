@@ -29,5 +29,16 @@ class ChunkingSettings(BaseSettings):
 
     model_config = base_config
 
+class EmbeddingModelSettings(BaseSettings):
+    BASE_URL: str
+    EMBEDDING_MODEL: str
+    EMBEDDING_DIMENSIONS: int
+    EMBEDDING_NUM_CTX: int
+    EMBEDDING_BATCH_SIZE: int
+    EMBEDDING_KEEP_ALIVE_S: int
+    EMBEDDING_TIMEOUT_S: float
+
+    model_config = base_config
+
 database_settings = DatabaseSettings()
 chunking_settings = ChunkingSettings()
