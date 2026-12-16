@@ -1,0 +1,132 @@
+[
+  {
+    "file_path": "contracts/cloudhost_msa_2024.pdf",
+    "doc_id": "DOC-MSA-001",
+    "doc_type": "contract",
+    "title": "Master Services Agreement \u2014 CloudHost Infrastructure Pvt. Ltd.",
+    "vendor_name": "CloudHost",
+    "effective_date": "2024-04-01",
+    "status": "active",
+    "supersedes": null
+  },
+  {
+    "file_path": "contracts/verifykyc_msa_2024.pdf",
+    "doc_id": "DOC-MSA-002",
+    "doc_type": "contract",
+    "title": "Master Services Agreement \u2014 VerifyKYC Identity Systems Pvt. Ltd.",
+    "vendor_name": "VerifyKYC",
+    "effective_date": "2024-06-15",
+    "status": "active",
+    "supersedes": null
+  },
+  {
+    "file_path": "contracts/payswitch_msa_2025.pdf",
+    "doc_id": "DOC-MSA-003",
+    "doc_type": "contract",
+    "title": "Master Services Agreement \u2014 PaySwitch Clearing Networks Ltd.",
+    "vendor_name": "PaySwitch",
+    "effective_date": "2025-01-10",
+    "status": "active",
+    "supersedes": null
+  },
+  {
+    "file_path": "contracts/mailpulse_msa_2025.pdf",
+    "doc_id": "DOC-MSA-004",
+    "doc_type": "contract",
+    "title": "SaaS Master Agreement \u2014 MailPulse Cloud Communications Inc.",
+    "vendor_name": "MailPulse",
+    "effective_date": "2025-03-01",
+    "status": "active",
+    "supersedes": null
+  },
+  {
+    "file_path": "amendments/cloudhost_amendment_1_2026.pdf",
+    "doc_id": "DOC-AMD-001",
+    "doc_type": "amendment",
+    "title": "Amendment No. 1 to Master Services Agreement \u2014 CloudHost Infrastructure Pvt. Ltd.",
+    "vendor_name": "CloudHost",
+    "effective_date": "2026-03-15",
+    "status": "active",
+    "supersedes": "DOC-MSA-001 (Sections 2.1, 4.2, 6.1)"
+  },
+  {
+    "file_path": "amendments/verifykyc_amendment_1_2026.pdf",
+    "doc_id": "DOC-AMD-002",
+    "doc_type": "amendment",
+    "title": "Amendment No. 1 to Master Services Agreement \u2014 VerifyKYC Identity Systems Pvt. Ltd.",
+    "vendor_name": "VerifyKYC",
+    "effective_date": "2026-02-01",
+    "status": "active",
+    "supersedes": "DOC-MSA-002 (Section 6.1)"
+  },
+  {
+    "file_path": "amendments/payswitch_amendment_1_2026.pdf",
+    "doc_id": "DOC-AMD-003",
+    "doc_type": "amendment",
+    "title": "Amendment No. 1 to Master Services Agreement \u2014 PaySwitch Clearing Networks Ltd.",
+    "vendor_name": "PaySwitch",
+    "effective_date": "2026-01-20",
+    "status": "active",
+    "supersedes": "DOC-MSA-003 (Schedule A Uptime & Credits)"
+  },
+  {
+    "file_path": "policies/apexpay_infosec_policy_v2.pdf",
+    "doc_id": "DOC-POL-001",
+    "doc_type": "policy",
+    "title": "ApexPay Third-Party Information Security Policy (v2.1)",
+    "vendor_name": "ApexPay (Internal)",
+    "effective_date": "2025-11-01",
+    "status": "active",
+    "supersedes": null
+  },
+  {
+    "file_path": "policies/apexpay_data_privacy_policy.pdf",
+    "doc_id": "DOC-POL-002",
+    "doc_type": "policy",
+    "title": "ApexPay Data Privacy & Localization Policy (v1.4)",
+    "vendor_name": "ApexPay (Internal)",
+    "effective_date": "2025-09-01",
+    "status": "active",
+    "supersedes": null
+  },
+  {
+    "file_path": "policies/apexpay_incident_response_policy.pdf",
+    "doc_id": "DOC-POL-003",
+    "doc_type": "policy",
+    "title": "ApexPay Cyber Incident Response & Regulatory Reporting Policy (v3.0)",
+    "vendor_name": "ApexPay (Internal)",
+    "effective_date": "2026-01-05",
+    "status": "active",
+    "supersedes": null
+  },
+  {
+    "file_path": "sops/procurement_approval_sop.pdf",
+    "doc_id": "DOC-SOP-001",
+    "doc_type": "sop",
+    "title": "Procurement & Vendor Contract Approval Authority Matrix SOP",
+    "vendor_name": "ApexPay (Internal)",
+    "effective_date": "2025-10-01",
+    "status": "active",
+    "supersedes": null
+  },
+  {
+    "file_path": "sops/tprm_vendor_onboarding_sop.pdf",
+    "doc_id": "DOC-SOP-002",
+    "doc_type": "sop",
+    "title": "Third-Party Risk Management (TPRM) & Vendor Onboarding SOP",
+    "vendor_name": "ApexPay (Internal)",
+    "effective_date": "2025-10-15",
+    "status": "active",
+    "supersedes": null
+  },
+  {
+    "file_path": "sops/vendor_offboarding_sop.pdf",
+    "doc_id": "DOC-SOP-003",
+    "doc_type": "sop",
+    "title": "Vendor Termination, Access Revocation & Offboarding SOP",
+    "vendor_name": "ApexPay (Internal)",
+    "effective_date": "2025-11-15",
+    "status": "active",
+    "supersedes": null
+  }
+]

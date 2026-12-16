@@ -17,6 +17,7 @@ dependencies = [
     "psycopg-pool>=3.3.4",
     "psycopg[binary]>=3.3.10",
     "pydantic-settings>=2.16.4",
+    "tiktoken>=0.14.0",
 ]
 
 [project.scripts]

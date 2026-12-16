@@ -19,5 +19,15 @@ class DatabaseSettings(BaseSettings):
 
     model_config = base_config
 
+class ChunkingSettings(BaseSettings):
+    PARENT_MAX_TOKENS: int
+    SMALL_SECTION_MERGE_THRESHOLD: int
+    CHILD_MAX_TOKENS: int
+    CHILD_OVERLAP_TOKENS: int
+    TABLE_ROW_HARD_MAX_TOKENS: int
+    ENCODING_NAME: str
+
+    model_config = base_config
 
 database_settings = DatabaseSettings()
+chunking_settings = ChunkingSettings()

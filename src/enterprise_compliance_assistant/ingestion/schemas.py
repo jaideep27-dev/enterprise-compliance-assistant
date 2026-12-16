@@ -1,3 +1,4 @@
+from datetime import date
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -28,3 +29,52 @@ class ParsedDocument(BaseModel):
     sha256: str
     page_count: int = Field(ge=1)
     blocks: list[DocumentBlock]
+
+
+# Matches the CHECK constraint on documents.doc_type in your Alembic schema
+DocType = Literal["contract", "amendment", "policy", "sop", "regulation"]
+
+class DocumentMetadata(BaseModel):
+    """Metadata attached to a document before chunking and DB insertion."""
+
+    doc_id: str
+    title: str
+    doc_type: DocType
+    vendor_name: str
+    valid_from: date | None = None
+    valid_till: date | None = None
+    supersedes: str | None = None
+
+
+class ParentChunk(BaseModel):
+    """Large size clean context window returned to LLM
+    
+    Maps directly to the `parents_chunks` Postgres table.
+    """
+
+    parent_id: str
+    doc_id: str
+    section_title: str 
+    page_start: int
+    page_end: int
+    content: str    # Unprefixed, clean for LLM citation verification
+    token_count: int
+
+class ChildChunk(BaseModel):
+    """Small size token search unit indexed using BM25 and vector search.
+    
+    Maps directly to the `child_chunks` Postgres table. """
+
+    child_id: str
+    parent_id: str
+    doc_id: str
+    chunk_index: int  # 0-based sequential order across the entire document
+    section_title: str
+    page_num: int  # Starting page of the child's first block
+    content: str  # Prefixed with [Doc | Vendor | Type | Section | Pages]
+    token_count: int
+
+class ChunkingResult(BaseModel):
+    """Complete Chunking output for a single Parsed Document"""
+    parents: list[ParentChunk] = Field(default_factory=list)
+    children: list[ChildChunk] = Field(default_factory=list)
