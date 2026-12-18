@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 # Keeping this parser-agnostic lets us swap Docling for another parser without touching chunking.
 BlockType = Literal["heading", "paragraph", "table", "list_item"]
 
+StatusType = Literal["active", "superseded"]
 
 class DocumentBlock(BaseModel):
     """A single structural element extracted from a PDF in reading order."""
@@ -44,6 +45,7 @@ class DocumentMetadata(BaseModel):
     valid_from: date | None = None
     valid_till: date | None = None
     supersedes: str | None = None
+    status: StatusType = "active" 
 
 
 class ParentChunk(BaseModel):
