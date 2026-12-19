@@ -9,6 +9,8 @@ BlockType = Literal["heading", "paragraph", "table", "list_item"]
 
 StatusType = Literal["active", "superseded"]
 
+IngestStatus = Literal["ingested", "replaced", "skipped"]
+
 class DocumentBlock(BaseModel):
     """A single structural element extracted from a PDF in reading order."""
 
@@ -40,6 +42,7 @@ class DocumentMetadata(BaseModel):
 
     doc_id: str
     title: str
+    file_name: str 
     doc_type: DocType
     vendor_name: str
     valid_from: date | None = None
@@ -80,3 +83,15 @@ class ChunkingResult(BaseModel):
     """Complete Chunking output for a single Parsed Document"""
     parents: list[ParentChunk] = Field(default_factory=list)
     children: list[ChildChunk] = Field(default_factory=list)
+
+class IngestResult(BaseModel):
+    """Structured summary returned to both FastAPI's POST /ingest and batch CLI."""
+
+    doc_id: str
+    file_name: str
+    file_hash: str
+    status: IngestStatus
+    parent_chunks_count: int = 0
+    child_chunks_count: int = 0
+    superseded_doc_id: str | None = None
+    elapsed_ms: int

@@ -42,3 +42,4 @@ class EmbeddingModelSettings(BaseSettings):
 
 database_settings = DatabaseSettings()
 chunking_settings = ChunkingSettings()
+embedding_settings = EmbeddingModelSettings()

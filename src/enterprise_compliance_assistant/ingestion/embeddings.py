@@ -250,3 +250,28 @@ class EmbeddingClient:
                 raise EmbeddingError(
                     f"Vector at index {idx} is all zeros (undefined cosine distance)"
                 )
+
+    async def unload(self) -> None:
+        """Evict the Ollama embedding model from VRAM immediately (`keep_alive=0`).
+
+        Call this between PDFs during Week 1 batch ingestion so Ollama releases
+        VRAM before Docling loads its CUDA layout/table models on the MX350.
+        No-op for non-Ollama backends (e.g., OpenAI or test doubles).
+        """
+        if not self._is_ollama_backend:
+            return
+
+        try:
+            # Ollama treats `keep_alive=0` with empty input as an explicit unload
+            # command without computing an embedding.
+            client = ollama.AsyncClient(host=self._base_url)
+            await client.embed(model=self._model, input="", keep_alive=0)
+            logger.info("Unloaded Ollama model '%s' from VRAM", self._model)
+        except Exception as exc:  # noqa: BLE001
+            # Unload is best-effort; log loudly so VRAM issues stay diagnosable
+            # without crashing an otherwise successful ingestion run.
+            logger.warning(
+                "Failed to unload Ollama model '%s' (continuing): %s",
+                self._model,
+                exc,
+            )
