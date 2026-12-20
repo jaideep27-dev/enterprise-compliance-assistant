@@ -123,7 +123,7 @@ class EmbeddingClient:
         ):
             batch = list(texts[start : start + self._batch_size])
             logger.info(
-                "Embedding batch %d%d (%d chunks) with model=%s",
+                "Embedding batch %d (total %d) (%d chunks) with model=%s",
                 batch_idx,
                 total_batches,
                 len(batch),

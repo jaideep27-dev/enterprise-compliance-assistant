@@ -118,7 +118,7 @@ class DocumentRepository:
         )
 
         sql = """
-        INSERT_INTO documents (
+        INSERT INTO documents (
             doc_id,
             title,
             file_name,

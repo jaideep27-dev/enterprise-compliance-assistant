@@ -44,7 +44,7 @@ class DocumentMetadata(BaseModel):
     title: str
     file_name: str 
     doc_type: DocType
-    vendor_name: str
+    vendor_name: str | None = None
     valid_from: date | None = None
     valid_till: date | None = None
     supersedes: str | None = None

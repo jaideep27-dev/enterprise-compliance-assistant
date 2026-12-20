@@ -25,19 +25,14 @@ import logging
 import time
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Any, Literal, Protocol
+from typing import Any
 
 from psycopg_pool import AsyncConnectionPool
-from pydantic import BaseModel
 
-from enterprise_compliance_assistant.api.dependencies import (
-    ChunkerDep,
-    DocumentRepositoryDep,
-    EmbeddingClientDep,
-    PDFParserDep,
-)
 from enterprise_compliance_assistant.db.repositories import DocumentRepository
+from enterprise_compliance_assistant.ingestion.chunker import ParentChildChunker
 from enterprise_compliance_assistant.ingestion.embeddings import EmbeddingClient
+from enterprise_compliance_assistant.ingestion.pdf_parser import DoclingPDFParser
 from enterprise_compliance_assistant.ingestion.schemas import (
     ChunkingResult,
     DocumentMetadata,
@@ -98,14 +93,14 @@ def _elapsed_ms(started: float) -> int:
 class IngestionService:
     """Coordinates idempotency, VRAM serialization, parsing, embedding, and DB"""
 
-    def __int__(
+    def __init__(
         self,
         *,
         pool: AsyncConnectionPool[Any],
-        repository: DocumentRepositoryDep,
-        parser: PDFParserDep,
-        chunker: ChunkerDep,
-        embeddings: EmbeddingClientDep,
+        repository: DocumentRepository,
+        parser: DoclingPDFParser,
+        chunker: ParentChildChunker,
+        embeddings: EmbeddingClient,
         unload_after_embed: bool = True,
     ):
         self._pool = pool
@@ -122,7 +117,6 @@ class IngestionService:
         self,
         pdf_path: Path,
         metadata: DocumentMetadata,
-        *,
         file_hash: str | None = None,
     ) -> IngestResult:
         """Ingest one PDF file and its metadata into ParadeDB.
@@ -198,7 +192,7 @@ class IngestionService:
                 # Re-check inside the transaction to close the race window if
                 # another request committed the same file while we worked on GPU.
                 tx_status = await self._check_existing_state(
-                    conn, metadata, resolved_hash
+                    conn=conn, metadata=metadata, file_hash=resolved_hash
                 )
 
                 if tx_status == "skipped":
@@ -316,5 +310,3 @@ class IngestionService:
             return self._parser.parse(pdf_path)
         finally:
             _clear_cuda_cache()
-
-            i

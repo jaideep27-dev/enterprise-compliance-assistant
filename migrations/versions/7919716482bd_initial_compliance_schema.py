@@ -29,7 +29,7 @@ def upgrade() -> None:
             title           TEXT NOT NULL,
             file_name       TEXT NOT NULL UNIQUE,
             doc_type        TEXT NOT NULL CHECK (doc_type IN ('contract', 'amendment', 'policy', 'sop', 'regulation')),
-            vendor_name     TEXT NOT NULL,
+            vendor_name     TEXT,
             valid_from      DATE,
             valid_till      DATE,
             status          TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'superseded')),

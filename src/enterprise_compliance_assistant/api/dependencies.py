@@ -65,3 +65,8 @@ def get_embedding_client(embedding_model: EmbeddingModelDep) -> EmbeddingClient:
     )
 
 EmbeddingClientDep = Annotated[EmbeddingClient, Depends(get_embedding_client)]
+
+def get_ingestion_service(request: Request) -> IngestionService:
+    return request.app.state.ingestion_service
+
+IngestionServiceDep = Annotated[IngestionService, Depends(get_ingestion_service)]
