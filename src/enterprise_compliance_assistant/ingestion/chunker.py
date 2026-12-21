@@ -234,7 +234,7 @@ class ParentChildChunker:
                 elif block.block_type == "table":
                     # Repeat the 2 Markdown header lines on every split piece of a giant table
                     for table_part in self._split_markdown_table(
-                        block.text, self.config.PARENT_MAX_TOKENS
+                        block.text, self.config.PARENT_MAX_TOKENS, self.config.PARENT_MAX_TOKENS
                     ):
                         normalized_blocks.append(
                             block.model_copy(update={"text": table_part})
@@ -379,7 +379,7 @@ class ParentChildChunker:
 
             # Walk buffered prose blocks, emitting children whenever we hit body budget
             chunk_texts: list[str] = []
-            chunk_pages: list[str] = []
+            chunk_pages: list[int] = []
             chunk_tokens = 0
 
             # Seed with overlap from the previous prose child in this parent (if any)
@@ -506,7 +506,7 @@ class ParentChildChunker:
             if (header_tokens + row_tokens) > max_tokens:
                 # Flush any accumulated normal rows first
                 if current_rows:
-                    chunks.append(header_tokens + "\n" + "\n".join(current_rows))
+                    chunks.append(header_block + "\n" + "\n".join(current_rows))
                     current_rows = []
                     current_tokens = header_tokens
 

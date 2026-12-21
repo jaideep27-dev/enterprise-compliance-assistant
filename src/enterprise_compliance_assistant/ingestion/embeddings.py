@@ -1,4 +1,5 @@
-"""Provider-agnostic embedding client wrapping LangChain's Embeddings interface.
+"""
+Provider-agnostic embedding client wrapping LangChain's Embeddings interface.
 
 Default backend is local Ollama (`qwen3-embedding:0.6b`, 1,024 dims) tuned for
 2 GB VRAM hardware (NVIDIA MX350):
@@ -148,31 +149,6 @@ class EmbeddingClient:
         await self._validate_vectors(embedded_query, expected_count=1)
         return embedded_query[0]
 
-    async def unload(self) -> None:
-        """Evict the Ollama embedding model from VRAM immediately (`keep_alive=0`).
-
-        Call this between PDFs during Week 1 batch ingestion so Ollama releases
-        VRAM before Docling loads its CUDA layout/table models on the MX350.
-        No-op for non-Ollama backends (e.g., OpenAI or test doubles).
-        """
-        if not self._is_ollama_backend:
-            return
-
-        try:
-            # Ollama treats `keep_alive=0` with empty input as an explicit unload
-            # command without computing an embedding.
-            client = ollama.AsyncClient(host=self._base_url)
-            await client.embed(model=self._model, input="", keep_alive=0)
-            logger.info("Unloaded Ollama model '%s' from VRAM", self._model)
-        except Exception as exc:  # noqa: BLE001
-            # Unload is best-effort; log loudly so VRAM issues stay diagnosable
-            # without crashing an otherwise successful ingestion run.
-            logger.warning(
-                "Failed to unload Ollama model '%s' (continuing): %s",
-                self._model,
-                exc,
-            )
-
     async def _embed_batch_with_retry(self, batch: list[str]) -> list[list[float]]:
         """Call underlying Langchain backend with backoff on transient errors.
 
@@ -188,7 +164,7 @@ class EmbeddingClient:
                 # 4xx is a permanent client/config error (e.g., missing model)
                 if exc.status_code < 500:
                     raise EmbeddingError(
-                        f"Ollama rejected embedding request (HTTP {exc.status_code}): f{exc.error}"
+                        f"Ollama rejected embedding request (HTTP {exc.status_code}): {exc.error}"
                     ) from exc
                 last_exc = exc
             except (
@@ -205,7 +181,7 @@ class EmbeddingClient:
             if attempt < self._max_retries:
                 backoff_s = 2 ** (attempt - 1)  # 1s -> 2s -> 4s
                 logger.warning(
-                    "Transient embedding error (attempt %d%d), retrying in %d: %s",
+                    "Transient embedding error (attempt %d/%d), retrying in %d: %s",
                     attempt,
                     self._max_retries,
                     backoff_s,
@@ -213,9 +189,9 @@ class EmbeddingClient:
                 )
                 await asyncio.sleep(backoff_s)
 
-            raise EmbeddingError(
-                f"Embedding failed after {self._max_retries} attempts: {last_exc}"
-            ) from last_exc
+        raise EmbeddingError(
+            f"Embedding failed after {self._max_retries} attempts: {last_exc}"
+        ) from last_exc
 
     async def _validate_vectors(
         self,
