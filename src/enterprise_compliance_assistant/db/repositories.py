@@ -289,7 +289,7 @@ class DocumentRepository:
         sql = """
             UPDATE documents
             SET 
-                status = `superseded`
+                status = 'superseded',
                 valid_till = COALESCE(valid_till, %(cutoff_date)s)
             WHERE doc_id = %(supersedes_doc_id)s
                 AND status = 'active'
